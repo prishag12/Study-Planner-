@@ -2,10 +2,9 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Scanner;
-
 public class Main {
     // Keeps asking until the person types something real. 
-    // because the CSV file we save later uses commas to separate.
+    // Commas are rejected because the CSV file we save later uses commas to separate.
     private static String promptText(Scanner in, String message) {
         while (true) {
             System.out.print(message);
@@ -19,7 +18,9 @@ public class Main {
             }
         }
     }
- private static int promptInt(Scanner in, String message, int min, int max) {
+
+
+    private static int promptInt(Scanner in, String message, int min, int max) {
         while (true) {
             System.out.print(message);
             try {
@@ -33,7 +34,8 @@ public class Main {
             System.out.printf("Please enter a whole number from %d to %d.%n", min, max);
         }
     }
- private static LocalDate promptDate(Scanner in, String message) {
+
+    private static LocalDate promptDate(Scanner in, String message) {
         while (true) {
             System.out.print(message);
             try {
@@ -47,7 +49,7 @@ public class Main {
             }
         }
     }
-public static void main(String[] args) {
+   public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
         ArrayList<Topic> topics = new ArrayList<>();
 
@@ -62,9 +64,19 @@ public static void main(String[] args) {
             int confidence = promptInt(in, "Confidence (1 = lost, 5 = mastered): ", 1, 5);
             topics.add(new Topic(subject, name, examDate, confidence));
         }
-        System.out.println("You entered " + topics.size() + " topics:");
-        for (Topic t : topics) {
-            System.out.println(t);
+
+        if (topics.isEmpty()) {
+            System.out.println("No topics entered. Nothing to plan.");
+            return;
         }
-    }
+
+        // Whole hours only so we can reuse promptInt instead of writing a duplicate method for decimals.
+        int dailyHours = promptInt(in, "Hours you can study each day (1-24): ", 1, 24);
+
+        System.out.println("You entered " + topics.size() + " topics:");
+        for (Topic topic : topics) {
+            System.out.println(topic);
+        }
+        System.out.println("Studying " + dailyHours + " hours per day.");
+}
 }
