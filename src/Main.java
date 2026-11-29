@@ -52,8 +52,10 @@ public class Main {
     }
    public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
-        ArrayList<Topic> topics = new ArrayList<>();
-
+ ArrayList<Topic> topics = CsvStorage.loadTopics();
+        if (!topics.isEmpty()) {
+            System.out.println("Loaded " + topics.size() + " saved topics.");
+        }
         System.out.println("=== Smart Study Planner ===");
         while (true) {
             String subject = promptText(in, "Subject (or 'done' to finish): ");
@@ -71,6 +73,8 @@ public class Main {
             System.out.println("No topics entered. Nothing to plan.");
             return;
         }
+        CsvStorage.saveTopics(topics);
+
         // Whole hours only so we can reuse promptInt instead of writing a duplicate method for decimals.
         int dailyHours = promptInt(in, "Hours you can study each day (1-24): ", 1, 24);
 
