@@ -40,6 +40,7 @@ public class Main {
             System.out.print(message);
             try {
                 LocalDate date = LocalDate.parse(in.nextLine().trim());
+// Same day is allowed so someone can still plan for an exam happening today.
                 if (!date.isBefore(LocalDate.now())) {
                     return date;
                 }
@@ -56,6 +57,7 @@ public class Main {
         System.out.println("=== Smart Study Planner ===");
         while (true) {
             String subject = promptText(in, "Subject (or 'done' to finish): ");
+// "done" ends the loop, so a subject can't be named "done".       
             if (subject.equalsIgnoreCase("done")) {
                 break;
             }
@@ -69,14 +71,21 @@ public class Main {
             System.out.println("No topics entered. Nothing to plan.");
             return;
         }
-
         // Whole hours only so we can reuse promptInt instead of writing a duplicate method for decimals.
         int dailyHours = promptInt(in, "Hours you can study each day (1-24): ", 1, 24);
 
-        System.out.println("You entered " + topics.size() + " topics:");
-        for (Topic topic : topics) {
-            System.out.println(topic);
+        ScheduleGenerator generator = new ScheduleGenerator();
+        System.out.println("=== Study Plan (next 7 days) ===");
+        for (int d = 0; d < 7; d++) {
+            LocalDate day = LocalDate.now().plusDays(d);
+            double[] hours = generator.hoursForDay(topics, dailyHours, day);
+            System.out.println(day);
+            for (int i = 0; i < topics.size(); i++) {
+                if (hours[i] > 0) {
+                    System.out.printf("  %s - %s: %.2f hrs%n",
+                            topics.get(i).getSubject(), topics.get(i).getName(), hours[i]);
+                }
+            }
         }
-        System.out.println("Studying " + dailyHours + " hours per day.");
-}
+    }
 }
