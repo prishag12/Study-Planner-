@@ -77,12 +77,12 @@ public class Main {
 
         // Whole hours only so we can reuse promptInt instead of writing a duplicate method for decimals.
         int dailyHours = promptInt(in, "Hours you can study each day (1-24): ", 1, 24);
-
+        int maxPerTopic = promptInt(in, "Max hours on one topic per day (1-" + dailyHours + "): ", 1, dailyHours);
         ScheduleGenerator generator = new ScheduleGenerator();
         System.out.println("=== Study Plan (next 7 days) ===");
         for (int d = 0; d < 7; d++) {
             LocalDate day = LocalDate.now().plusDays(d);
-            double[] hours = generator.hoursForDay(topics, dailyHours, day);
+            double[] hours = generator.hoursForDay(topics, dailyHours, maxPerTopic, day);
             System.out.println(day);
             for (int i = 0; i < topics.size(); i++) {
                 if (hours[i] > 0) {
