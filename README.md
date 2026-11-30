@@ -9,6 +9,7 @@ Students often struggle to prioritize what to study, spending too much time revi
 # How It Works
 The program asks for your topics (subject, topic name, exam date, and a confidence rating from 1 to 5), then how many hours you can study per day and the most hours you want on any one topic. It scores each topic, splits each day's hours between topics by score, and prints a plan for the next 7 days. Topics are saved to a CSV file so you don't have to retype them next time. The score is weakness times urgency. Low confidence means high weakness, and a closer exam means higher urgency. A topic with a low confidence rating and a close exam gets the most time.
 
+![System diagram](docs/system-diagram.png)
 
 - `Main.java` handles the console input and prints the plan.
 - `Topic.java` holds one topic and rejects a confidence outside 1-5.
