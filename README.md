@@ -79,4 +79,4 @@ Math gets the most time because the exam is close and my confidence is low, and 
 - [ ] Reminders for upcoming exams
 
 ## Demo
-Video walkthrough: 
+Video walkthrough: https://youtu.be/yqyUsEVu3hU
